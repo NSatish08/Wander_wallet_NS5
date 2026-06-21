@@ -1,0 +1,58 @@
+Wander_Wallet_NS6: Tour Budget Visualizer
+
+WanderWallet is a client-server web app that helps travelers estimate trip costs and view the result as interactive charts. The backend calculates fuel, food, and stay expenses, while the frontend visualizes the results in real time.
+
+🚀 Features
+
+- Client-server architecture using Flask for backend routing and HTML/JavaScript for frontend interaction.
+- Real-time expense calculation based on user inputs: distance, number of members, tour days, and vehicle type.
+- Interactive visualizations with Chart.js supporting Bar, Pie, Doughnut, Polar Area, and Line charts.
+- Responsive glassmorphism UI with animated entrance and glowing button effects.
+- JSON-based Fetch API communication between frontend and backend.
+
+🛠️ Technology Summary
+
+- Backend: Python Flask handles `/` and `/calculate` routes.
+- Frontend: HTML5, CSS3, JavaScript (ES6+) for UI and interactivity.
+- Visualization: Chart.js renders the expense charts.
+- Data exchange: Fetch API sends form values as JSON to Flask and receives result data.
+
+📘 How it works (student explanation)
+
+1. User enters distance, members, days, and selects bike or car.
+2. Frontend sends these values to Flask via a POST request to `/calculate`.
+3. Flask computes:
+   - Fuel cost = (distance / efficiency) \* fuel price
+   - Food cost = members _ 270 _ days
+   - Stay cost = members _ 700 _ max(days - 1, 0)
+4. The backend returns labels and values as JSON.
+5. The frontend updates the chart with the received data.
+
+💻 Setup and Run Instructions
+
+1. Confirm project structure
+   WanderWallet_NS5/
+   ├── app.py
+   ├── requirements.txt
+   ├── ReadME
+   └── templates/
+   └── index.html
+
+2. Install dependencies
+   Open a terminal in the project folder and run:
+   pip install -r requirements.txt
+
+3. Start the app
+   python app.py
+
+4. Open the browser
+   Visit:
+   http://127.0.0.1:5000
+
+📌 Notes
+
+- `templates/index.html` must be inside the `templates` folder for Flask to locate it.
+- Use the browser page to change chart type and recalculate expenses.
+
+👤 Authors
+N SATISH KUMAR & B Teja sri
